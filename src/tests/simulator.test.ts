@@ -83,7 +83,7 @@ describe("runRobot: scents", () => {
   });
 
   // DECISION: scents are keyed by grid point only, not point + direction.
-  // This only matters at corners. See README: Assumptions.
+  // This only matters at corners. See README: Design and Key Decisions.
   it("DECISION: a scent at a corner blocks falling off in either direction", () => {
     const grid = grid5x3();
     runRobot(plan(0, 0, "S", "F"), grid);

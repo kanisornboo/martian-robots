@@ -40,9 +40,10 @@ function isFileNotFound(error: unknown): boolean {
 }
 
 /**
- * Fails the program with the given message.
- * @param message The message to display before exiting.
- * Exits the program with a non-zero exit code after displaying the message.
+ * Reports a failure: prints the message to stderr and sets exit code 1.
+ * It sets `process.exitCode` rather than calling `process.exit()`, so
+ * pending output is flushed and Node exits normally when the work is done.
+ * @param message The message to print.
  */
 function fail(message: string): void {
   process.stderr.write(`${message}\n`);
