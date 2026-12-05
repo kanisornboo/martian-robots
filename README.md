@@ -188,6 +188,16 @@ The tests are mostly table-driven and cover:
 - adding a new command without changing the simulator or the parser
 - every parser error, including correct line numbers after blank lines
 
+## How I Used AI
+
+I built this with Claude Code as a pair programmer, directed by me throughout.
+
+- **Guidelines up front:** [`CLAUDE.md`](CLAUDE.md) sets out the standards and constraints Claude worked to: the scope limits, the module structure, the decisions to make and the tests that must exist. It is committed so you can see exactly what it was told.
+- **Small, reviewed steps:** each change went on its own branch and through its own pull request, which I reviewed before merging. The git history and PRs show the order the code was built in.
+- **Automatic checks:** a pre-commit hook runs Prettier and the type check, and a pre-push hook runs the tests, so nothing unverified reached GitHub.
+- **Decisions are mine:** where the brief is open to interpretation (scent per grid point, what a lost robot reports, failing on bad input), I made the call and recorded the reasoning above.
+- **I own the code:** I've read every line and can explain, defend and extend any of it.
+
 ## With More Time
 
 - Report all input errors in one pass instead of stopping at the first.
