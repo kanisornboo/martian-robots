@@ -79,7 +79,7 @@ Node.js 22.12+ (`.nvmrc` pins 22; also tested on 24 and 26; `@types/node` is pin
 - `npx vitest run src/tests/orientation.test.ts`: run one file; add `-t "turnLeft"` to filter by test name
 - `npm run test:coverage`: coverage report in `coverage/`; fails below 90% lines/functions/branches/statements
 - `npm run typecheck`: `tsc --noEmit`
-- `npm run lint`: oxlint (`.oxlintrc.json`: `correctness` and `suspicious` as errors; `--deny-warnings`). Not ESLint: `typescript-eslint` doesn't support TypeScript 7 yet.
+- `npm run lint`: oxlint (`.oxlintrc.json`: `correctness` and `suspicious` as errors, plus the JSDoc rules below; `--deny-warnings`). Not ESLint: `typescript-eslint` doesn't support TypeScript 7 yet.
 - `npm run format` / `npm run format:check`: Prettier
 - `npm start -- examples/sample-input.txt` (or `npm start < file`): runs `src/cli.ts`
 
@@ -113,6 +113,8 @@ Vitest's `toEqual` treats `-0` and `0` as different. When building expected posi
 - Prettier with `trailingComma: "none"`; `package-lock.json` is ignored.
 - Husky pre-commit runs lint-staged (`lint-staged.config.js`): Prettier on staged files, `tsc --noEmit` over the whole project when any `.ts` file is staged, and `oxlint --deny-warnings` over the whole project when any `.ts` or `.js` file is staged. Both read files from disk, so an error in an unstaged file still blocks the commit.
 - oxlint flags closures that capture nothing (`unicorn/consistent-function-scoping`), so test helpers such as `grid()` live at module level, not inside `describe`. It also prefers `toSorted()` over `sort()`.
+- `.oxlintrc.json` lists `plugins` to add `jsdoc`. Setting `plugins` replaces oxlint's default set, so the list must keep `unicorn`, `typescript` and `oxc`; dropping one silently turns its rules off.
+- JSDoc rules: `require-param`, `require-param-description`, `require-returns`, `require-returns-description` (listed by name, as they are in the `pedantic` category), and `check-tag-names` and `no-defaults` (already on through `correctness`, listed to make them explicit). Every function has a doc comment with these tags; keep it that way. The rules skip functions with no doc comment, and oxlint has no `jsdoc/check-param-names`, so a leftover `@param` for a removed parameter isn't caught: check those by hand.
 - Husky pre-push runs `npm test`.
 - GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, lint, format:check and test:coverage on Node 22 and 26 for PRs and pushes to `main`.
 

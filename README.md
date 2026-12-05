@@ -63,6 +63,8 @@ A Husky pre-commit hook (which needs Node 22.22.1 or later, for lint-staged) run
 
 The linter is [oxlint](https://oxc.rs/docs/guide/usage/linter), with its `correctness` and `suspicious` rule categories as errors (`.oxlintrc.json`). I'd normally use ESLint with `typescript-eslint`, but `typescript-eslint` doesn't support TypeScript 7 yet. oxlint has its own parser, so it works with any TypeScript version and covers most of the same rules.
 
+Its JSDoc plugin keeps doc comments complete: a documented function must have a described `@param` for every parameter and a described `@returns`, and unknown tags are errors. These rules only check functions that already have a doc comment; they don't require one.
+
 ## Project Structure
 
 ```text
