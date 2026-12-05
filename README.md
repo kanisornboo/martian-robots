@@ -41,6 +41,13 @@ $ printf '5 3\n1 1 E\nRFX\n' | npm start --silent
 Invalid input. Line 3: Unknown instruction 'X'
 ```
 
+A file that can't be read (missing, a directory, no permission) also goes to stderr with exit code 1:
+
+```text
+$ npm start --silent -- no-such-file.txt
+Cannot read no-such-file.txt: no such file
+```
+
 ## Development
 
 ```sh
@@ -73,7 +80,7 @@ src/
     grid.ts        Grid: bounds plus the scents shared between robots
   tests/           Vitest tests, one file per module
 examples/
-  sample-input.txt the sample above
+  sample-input.txt the sample input from the brief
 ```
 
 The flow is a straight pipeline: `parseMission` -> `runMission` -> `formatResults`. Only `cli.ts` touches the file system or the process.
@@ -187,6 +194,7 @@ The tests are mostly table-driven and cover:
 - the corner scent decision
 - adding a new command without changing the simulator or the parser
 - every parser error, including correct line numbers after blank lines
+- the CLI in a separate process (`cli.test.ts`): a file argument, piped stdin, invalid input, and files it can't read, checking stdout, stderr and the exit code. The usage message needs a real terminal, so it isn't covered. These runs aren't counted in the coverage report, because v8 coverage can't see child processes.
 
 ## How I Used AI
 
@@ -244,7 +252,7 @@ For each robot position/instruction in the input, the output should indicate the
 
 ### Sample Input and Output
 
-The brief we received didn't include a sample, so this is the classic sample from the Martian Robots kata.
+The sample is in [`examples/sample-input.txt`](examples/sample-input.txt), exactly as the brief gives it. The parser also accepts blank lines between robots.
 
 Sample input:
 
@@ -252,10 +260,8 @@ Sample input:
 5 3
 1 1 E
 RFRFRFRF
-
 3 2 N
 FRRFLLFFRRFLL
-
 0 3 W
 LLFFFLFLFL
 ```

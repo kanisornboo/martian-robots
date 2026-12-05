@@ -4,13 +4,12 @@ import { InputError } from "../errors";
 import { parseMission } from "../parser";
 import { plan } from "./helpers";
 
+// The brief's sample, exactly as given: no blank lines between robots.
 const SAMPLE = `5 3
 1 1 E
 RFRFRFRF
-
 3 2 N
 FRRFLLFFRRFLL
-
 0 3 W
 LLFFFLFLFL
 `;
@@ -39,8 +38,8 @@ describe("parseMission: valid input", () => {
     });
   });
 
-  it("copes with Windows line endings, extra spaces and no blank lines between robots", () => {
-    const input = "5 3\r\n  1   1  E \r\nRF\r\n2 2 N\r\nL\r\n";
+  it("copes with Windows line endings, extra spaces and blank lines between robots", () => {
+    const input = "5 3\r\n\r\n  1   1  E \r\nRF\r\n\r\n2 2 N\r\nL\r\n";
     expect(parseMission(input).robots).toEqual([
       plan(1, 1, "E", "RF"),
       plan(2, 2, "N", "L")
@@ -100,6 +99,14 @@ describe("parseMission: invalid input (fails loudly with the line number)", () =
 
   it("rejects a robot whose instruction line is missing between robots", () =>
     expectInputError("5 3\n1 1 E\n2 2 N\nF\n", 2, /no instruction line/i));
+
+  it.each([
+    ["instructions", "5 3\nFFRL\n"],
+    ["a position with an extra field", "5 3\n1 1 E F\n"]
+  ])(
+    "reports %s where a robot position should be as a bad position, even on the last line",
+    (_case, input) => expectInputError(input, 2, /expected robot position/i)
+  );
 
   it("rejects an unknown instruction", () =>
     expectInputError("5 3\n1 1 E\nFXF\n", 3, /unknown instruction 'X'/i));
