@@ -61,7 +61,7 @@ Expected output:
 
 ## Running It
 
-Requires Node.js 26 or later (see `.nvmrc`). TypeScript runs directly through `tsx`; there is no build step.
+Requires Node.js 22.12 or later (`.nvmrc` pins 22; tested on Node 22, 24 and 26). TypeScript runs directly through `tsx`; there is no build step.
 
 ```sh
 npm install
@@ -86,7 +86,7 @@ npm run format         # format all files with Prettier
 npm run format:check   # check formatting without changing files
 ```
 
-A Husky pre-commit hook runs Prettier and the type check on staged files; a pre-push hook runs the tests.
+A Husky pre-commit hook (which needs Node 22.22.1 or later, for lint-staged) runs Prettier and the type check on staged files; a pre-push hook runs the tests.
 
 ## Project Structure
 

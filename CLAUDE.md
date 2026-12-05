@@ -75,7 +75,7 @@ Build and run, running the tests, key decisions, assumptions and trade-offs, and
 
 ## Commands
 
-Node.js 26+ (`.nvmrc`). TypeScript runs directly via `tsx` and Vitest; nothing is compiled or emitted.
+Node.js 22.12+ (`.nvmrc` pins 22; also tested on 24 and 26; `@types/node` is pinned to 22 so the typecheck catches newer APIs). TypeScript runs directly via `tsx` and Vitest; nothing is compiled or emitted.
 
 - `npm test`: run all tests once
 - `npx vitest run src/tests/orientation.test.ts`: run one file; add `-t "turnLeft"` to filter by test name

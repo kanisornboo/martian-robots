@@ -4,7 +4,7 @@
   "private": true,
   "description": "Martian Robots kata: simulates robots on a bounded grid of Mars, with lost-robot scents",
   "engines": {
-    "node": ">=26"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "start": "tsx src/cli.ts",
@@ -20,7 +20,7 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^22.20.7",
     "@vitest/coverage-v8": "^5.1.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
