@@ -1,63 +1,28 @@
 # Martian Robots
 
-## The Problem
+A TypeScript solution to the Martian Robots tech test: robots move around a bounded grid of Mars, get lost off the edges, and leave a "scent" that saves later robots from the same fate.
 
-The surface of Mars can be modelled by a rectangular grid around which robots are able to move according to instructions provided from Earth. You are to write a program that determines each sequence of robot positions and reports the final position of the robot.
+## Quick Start
 
-A robot position consists of a grid coordinate (a pair of integers: x-coordinate followed by y-coordinate) and an orientation (`N`, `S`, `E`, `W` for north, south, east, and west). A robot instruction is a string of the letters `L`, `R`, and `F` which represent, respectively, the instructions:
+Needs Node.js 22.12 or later.
 
-- **Left:** the robot turns left 90 degrees and remains on the current grid point.
-- **Right:** the robot turns right 90 degrees and remains on the current grid point.
-- **Forward:** the robot moves forward one grid point in the direction of the current orientation and maintains the same orientation.
-
-The direction North corresponds to the direction from grid point `(x, y)` to grid point `(x, y+1)`.
-
-There is also a possibility that additional command types may be required in the future and provision should be made for this.
-
-Since the grid is rectangular and bounded (...yes Mars is a strange planet), a robot that moves "off" an edge of the grid is lost forever. However, lost robots leave a robot "scent" that prohibits future robots from dropping off the world at the same grid point. The scent is left at the last grid position the robot occupied before disappearing over the edge. An instruction to move "off" the world from a grid point from which a robot has been previously lost is simply ignored by the current robot.
-
-## The Input
-
-The first line of input is the upper-right coordinates of the rectangular world; the lower-left coordinates are assumed to be `0, 0`.
-
-The remaining input consists of a sequence of robot positions and instructions (two lines per robot).
-
-A position consists of two integers specifying the initial coordinates of the robot and an orientation (`N`, `S`, `E`, `W`), all separated by whitespace on one line. A robot instruction is a string of the letters `L`, `R`, and `F` on one line.
-
-Each robot is processed sequentially, i.e., finishes executing the robot instructions before the next robot begins execution.
-
-- The maximum value for any coordinate is 50.
-- All instruction strings will be less than 100 characters in length.
-
-## The Output
-
-For each robot position/instruction in the input, the output should indicate the final grid position and orientation of the robot. If a robot falls off the edge of the grid the word `LOST` should be printed after the position and orientation.
-
-## Sample Input and Output
-
-The brief we received didn't include a sample, so this is the classic sample from the Martian Robots kata.
-
-Sample input:
-
-```text
-5 3
-1 1 E
-RFRFRFRF
-
-3 2 N
-FRRFLLFFRRFLL
-
-0 3 W
-LLFFFLFLFL
+```sh
+npm install
+npm start -- examples/sample-input.txt   # prints: 1 1 E / 3 3 N LOST / 2 3 S
+npm test
 ```
 
-Expected output:
+## Contents
 
-```text
-1 1 E
-3 3 N LOST
-2 3 S
-```
+- [Running It](#running-it)
+- [Development](#development)
+- [Project Structure](#project-structure)
+- [Design and Key Decisions](#design-and-key-decisions)
+- [Assumptions and Trade-offs](#assumptions-and-trade-offs)
+- [Testing](#testing)
+- [How I Used AI](#how-i-used-ai)
+- [With More Time](#with-more-time)
+- [The Brief](#the-brief)
 
 ## Running It
 
@@ -69,7 +34,7 @@ npm start -- examples/sample-input.txt   # read from a file
 npm start < examples/sample-input.txt    # or from stdin
 ```
 
-Output goes to stdout. Invalid input prints a message with the line number to stderr and exits with code 1:
+Output goes to stdout. Run with no file and nothing piped in, it prints the usage instead of waiting. Invalid input prints a message with the line number to stderr and exits with code 1:
 
 ```text
 $ printf '5 3\n1 1 E\nRFX\n' | npm start --silent
@@ -204,3 +169,66 @@ I built this with Claude Code as a pair programmer, directed by me throughout.
 - An option to keep going past a bad robot, if the business preferred partial output.
 - Make the scent policy (point or point plus direction) a choice, once someone decides which one Mars actually uses.
 - A small set of example input files covering the error cases, for manual checks of the CLI.
+
+## The Brief
+
+The problem as given, kept here for reference.
+
+### The Problem
+
+The surface of Mars can be modelled by a rectangular grid around which robots are able to move according to instructions provided from Earth. You are to write a program that determines each sequence of robot positions and reports the final position of the robot.
+
+A robot position consists of a grid coordinate (a pair of integers: x-coordinate followed by y-coordinate) and an orientation (`N`, `S`, `E`, `W` for north, south, east, and west). A robot instruction is a string of the letters `L`, `R`, and `F` which represent, respectively, the instructions:
+
+- **Left:** the robot turns left 90 degrees and remains on the current grid point.
+- **Right:** the robot turns right 90 degrees and remains on the current grid point.
+- **Forward:** the robot moves forward one grid point in the direction of the current orientation and maintains the same orientation.
+
+The direction North corresponds to the direction from grid point `(x, y)` to grid point `(x, y+1)`.
+
+There is also a possibility that additional command types may be required in the future and provision should be made for this.
+
+Since the grid is rectangular and bounded (...yes Mars is a strange planet), a robot that moves "off" an edge of the grid is lost forever. However, lost robots leave a robot "scent" that prohibits future robots from dropping off the world at the same grid point. The scent is left at the last grid position the robot occupied before disappearing over the edge. An instruction to move "off" the world from a grid point from which a robot has been previously lost is simply ignored by the current robot.
+
+### The Input
+
+The first line of input is the upper-right coordinates of the rectangular world; the lower-left coordinates are assumed to be `0, 0`.
+
+The remaining input consists of a sequence of robot positions and instructions (two lines per robot).
+
+A position consists of two integers specifying the initial coordinates of the robot and an orientation (`N`, `S`, `E`, `W`), all separated by whitespace on one line. A robot instruction is a string of the letters `L`, `R`, and `F` on one line.
+
+Each robot is processed sequentially, i.e., finishes executing the robot instructions before the next robot begins execution.
+
+- The maximum value for any coordinate is 50.
+- All instruction strings will be less than 100 characters in length.
+
+### The Output
+
+For each robot position/instruction in the input, the output should indicate the final grid position and orientation of the robot. If a robot falls off the edge of the grid the word `LOST` should be printed after the position and orientation.
+
+### Sample Input and Output
+
+The brief we received didn't include a sample, so this is the classic sample from the Martian Robots kata.
+
+Sample input:
+
+```text
+5 3
+1 1 E
+RFRFRFRF
+
+3 2 N
+FRRFLLFFRRFLL
+
+0 3 W
+LLFFFLFLFL
+```
+
+Expected output:
+
+```text
+1 1 E
+3 3 N LOST
+2 3 S
+```
