@@ -8,11 +8,12 @@ export interface Position {
 export interface RobotState {
   readonly position: Position;
   readonly orientation: Orientation;
+  readonly lost: boolean;
 }
 
 export interface RobotPlan {
-  readonly initialState: RobotState;
-  readonly commands: readonly string[];
+  readonly start: RobotState;
+  readonly instructions: string;
 }
 
 export interface Mission {
