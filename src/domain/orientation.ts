@@ -60,7 +60,7 @@ export function stepFor(orientation: Orientation): Position {
 }
 
 /**
- *
+ * Checks whether a string is one of the four orientations.
  * @param value The string value to check.
  * @returns True if the value is a valid orientation ("N", "E", "S", "W"), false otherwise.
  * @example
@@ -68,5 +68,5 @@ export function stepFor(orientation: Orientation): Position {
  * isOrientation("A"); // returns false
  */
 export function isOrientation(value: string): value is Orientation {
-  return value === "N" || value === "E" || value === "S" || value === "W";
+  return Object.hasOwn(LEFT_OF, value);
 }

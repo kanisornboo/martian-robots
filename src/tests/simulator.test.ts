@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { COMMANDS, type Command } from "../commands.js";
-import { Grid } from "../domain/grid.js";
-import { stepFor } from "../domain/orientation.js";
-import { runMission, runRobot } from "../simulator.js";
-import { plan, robotAt } from "./helpers.js";
+import { COMMANDS, type Command } from "../commands";
+import { Grid } from "../domain/grid";
+import { stepFor } from "../domain/orientation";
+import { runMission, runRobot } from "../simulator";
+import { plan, robotAt } from "./helpers";
 
 const grid5x3 = () => new Grid({ x: 5, y: 3 });
 

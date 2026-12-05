@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { InputError } from "./../errors";
-import { parseMission } from "./../parser.js";
-import { plan } from "./helpers.js";
+import { InputError } from "../errors";
+import { parseMission } from "../parser";
+import { plan } from "./helpers";
 
 const SAMPLE = `5 3
 1 1 E

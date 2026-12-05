@@ -1,6 +1,6 @@
-import { COMMANDS, type Command } from "./commands.js";
-import { Grid } from "./domain/grid.js";
-import type { Mission, RobotPlan, RobotState } from "./domain/types.js";
+import { COMMANDS, type Command } from "./commands";
+import { Grid } from "./domain/grid";
+import type { Mission, RobotPlan, RobotState } from "./domain/types";
 
 /**
  * Runs one robot to completion on the given grid.

@@ -1,7 +1,7 @@
-import type { Mission, Position, RobotPlan } from "./domain/types.js";
+import type { Mission, Position, RobotPlan } from "./domain/types";
 
-import { COMMANDS } from "./commands.js";
-import { InputError } from "./errors.js";
+import { COMMANDS } from "./commands";
+import { InputError } from "./errors";
 import { isOrientation } from "./domain/orientation";
 
 export const MAX_COORDINATE = 50;
@@ -96,7 +96,7 @@ function parseStart(line: Line, upperRight: Position): RobotPlan["start"] {
 function parseInstructions(line: Line, valid: ReadonlySet<string>): string {
   if (line.text.length > MAX_INSTRUCTION_LENGTH) {
     throw new InputError(
-      `Instructions must be under 100 characters, got ${line.text.length}`,
+      `Instructions must be under ${MAX_INSTRUCTION_LENGTH + 1} characters, got ${line.text.length}`,
       line.number
     );
   }
