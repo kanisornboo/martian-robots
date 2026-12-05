@@ -8,9 +8,8 @@ export default defineConfig({
       exclude: [
         "src/tests/**",
         "**/*.test.ts",
-        // entry points / scratch files with no logic worth unit testing
-        "src/cli.ts",
-        "src/app.ts"
+        // CLI entry point: wiring only, no logic worth unit testing
+        "src/cli.ts"
       ],
       reporter: ["text", "html", "lcov"],
       thresholds: {
