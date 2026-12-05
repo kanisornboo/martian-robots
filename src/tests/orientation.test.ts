@@ -9,7 +9,7 @@ describe("turnLeft", () => {
     ["N", "W"],
     ["W", "S"],
     ["S", "E"],
-    ["E", "N"],
+    ["E", "N"]
   ])("turns %s to %s", (from, to) => {
     expect(turnLeft(from)).toBe(to);
   });
@@ -24,7 +24,7 @@ describe("turnRight", () => {
     ["N", "E"],
     ["E", "S"],
     ["S", "W"],
-    ["W", "N"],
+    ["W", "N"]
   ])("turns %s to %s", (from, to) => {
     expect(turnRight(from)).toBe(to);
   });

@@ -39,10 +39,12 @@ Requires Node.js 26 or later.
 
 ```sh
 npm install
-npm test            # run the test suite (Vitest)
-npm run typecheck   # type-check with tsc
+npm test               # run the test suite (Vitest)
 npm run test:coverage  # run tests with a coverage report (coverage/)
-npm start           # run the CLI (src/cli.ts)
+npm run typecheck      # type-check with tsc
+npm run format         # format all files with Prettier
+npm run format:check   # check formatting without changing files
+npm start              # run the CLI (src/cli.ts)
 ```
 
 ## Project Structure

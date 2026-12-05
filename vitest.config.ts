@@ -10,15 +10,15 @@ export default defineConfig({
         "**/*.test.ts",
         // entry points / scratch files with no logic worth unit testing
         "src/cli.ts",
-        "src/app.ts",
+        "src/app.ts"
       ],
       reporter: ["text", "html", "lcov"],
       thresholds: {
         lines: 90,
         functions: 90,
         branches: 90,
-        statements: 90,
-      },
-    },
-  },
+        statements: 90
+      }
+    }
+  }
 });
