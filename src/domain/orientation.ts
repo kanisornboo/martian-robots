@@ -1,4 +1,4 @@
-import type { Orientation } from "./types";
+import type { Orientation, Position } from "./types";
 
 const LEFT_OF: Record<Orientation, Orientation> = {
   N: "W",
@@ -34,4 +34,27 @@ export function turnLeft(orientation: Orientation): Orientation {
  */
 export function turnRight(orientation: Orientation): Orientation {
   return RIGHT_OF[orientation];
+}
+
+/**
+ * Returns the step vector for moving one unit in the given orientation.
+ * @param orientation The current orientation.
+ * @returns The step vector corresponding to the orientation.
+ * @example
+ * stepFor("N"); // returns { x: 0, y: 1 }
+ * stepFor("E"); // returns { x: 1, y: 0 }
+ * stepFor("S"); // returns { x: 0, y: -1 }
+ * stepFor("W"); // returns { x: -1, y: 0 }
+ */
+export function stepFor(orientation: Orientation): Position {
+  switch (orientation) {
+    case "N":
+      return { x: 0, y: 1 };
+    case "E":
+      return { x: 1, y: 0 };
+    case "S":
+      return { x: 0, y: -1 };
+    case "W":
+      return { x: -1, y: 0 };
+  }
 }
