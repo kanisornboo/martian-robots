@@ -41,6 +41,13 @@ $ printf '5 3\n1 1 E\nRFX\n' | npm start --silent
 Invalid input. Line 3: Unknown instruction 'X'
 ```
 
+A file that can't be read (missing, a directory, no permission) also goes to stderr with exit code 1:
+
+```text
+$ npm start --silent -- no-such-file.txt
+Cannot read no-such-file.txt: no such file
+```
+
 ## Development
 
 ```sh
@@ -187,6 +194,7 @@ The tests are mostly table-driven and cover:
 - the corner scent decision
 - adding a new command without changing the simulator or the parser
 - every parser error, including correct line numbers after blank lines
+- the CLI in a separate process (`cli.test.ts`): a file argument, piped stdin, invalid input, and files it can't read, checking stdout, stderr and the exit code. The usage message needs a real terminal, so it isn't covered. These runs aren't counted in the coverage report, because v8 coverage can't see child processes.
 
 ## How I Used AI
 

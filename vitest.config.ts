@@ -8,7 +8,8 @@ export default defineConfig({
       exclude: [
         "src/tests/**",
         "**/*.test.ts",
-        // CLI entry point: wiring only, no logic worth unit testing
+        // cli.test.ts runs the CLI in a separate process, which v8 coverage
+        // can't see, so counting it here would only report 0%.
         "src/cli.ts"
       ],
       reporter: ["text", "html", "lcov"],

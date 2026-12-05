@@ -94,8 +94,8 @@ A straight pipeline: `parseMission` -> `runMission` -> `formatResults`, joined b
 - `src/simulator.ts`: `runRobot` applies the rules (on grid: accept; off grid from a scented point: ignore; otherwise: leave scent, return last position with `lost: true`, stop). `runMission` runs robots in order on one `Grid`.
 - `src/parser.ts`: lenient about layout (blank lines, whitespace, CRLF), strict about content; throws `InputError` (`src/errors.ts`) with a 1-based line number. Limits are `MAX_COORDINATE` and `MAX_INSTRUCTION_LENGTH`.
 - `src/formatter.ts`: `x y O` plus ` LOST`.
-- `src/cli.ts`: reads a file path argument or piped stdin (prints usage if neither, instead of waiting on the terminal); prints `InputError`s and missing files to stderr with exit code 1. Excluded from coverage.
-- `src/tests/`: Vitest tests, one file per module plus `app.test.ts` end to end, mostly table-driven; `helpers.ts` has `robotAt` and `plan` builders.
+- `src/cli.ts`: reads a file path argument or piped stdin (prints usage if neither, instead of waiting on the terminal); prints `InputError`s and any file read error (`Cannot read <path>: <reason>`) to stderr with exit code 1. Tested by `cli.test.ts` in a child process; excluded from coverage because v8 coverage can't see child processes.
+- `src/tests/`: Vitest tests, one file per module plus `app.test.ts` end to end, mostly table-driven; `cli.test.ts` runs the CLI with `node --import tsx` and checks stdout, stderr and the exit code; `helpers.ts` has `robotAt` and `plan` builders.
 
 ## TypeScript constraints
 
