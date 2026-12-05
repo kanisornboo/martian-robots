@@ -4,13 +4,12 @@ import { InputError } from "../errors";
 import { parseMission } from "../parser";
 import { plan } from "./helpers";
 
+// The brief's sample, exactly as given: no blank lines between robots.
 const SAMPLE = `5 3
 1 1 E
 RFRFRFRF
-
 3 2 N
 FRRFLLFFRRFLL
-
 0 3 W
 LLFFFLFLFL
 `;
@@ -39,8 +38,8 @@ describe("parseMission: valid input", () => {
     });
   });
 
-  it("copes with Windows line endings, extra spaces and no blank lines between robots", () => {
-    const input = "5 3\r\n  1   1  E \r\nRF\r\n2 2 N\r\nL\r\n";
+  it("copes with Windows line endings, extra spaces and blank lines between robots", () => {
+    const input = "5 3\r\n\r\n  1   1  E \r\nRF\r\n\r\n2 2 N\r\nL\r\n";
     expect(parseMission(input).robots).toEqual([
       plan(1, 1, "E", "RF"),
       plan(2, 2, "N", "L")

@@ -73,7 +73,7 @@ src/
     grid.ts        Grid: bounds plus the scents shared between robots
   tests/           Vitest tests, one file per module
 examples/
-  sample-input.txt the sample above
+  sample-input.txt the sample input from the brief
 ```
 
 The flow is a straight pipeline: `parseMission` -> `runMission` -> `formatResults`. Only `cli.ts` touches the file system or the process.
@@ -244,7 +244,7 @@ For each robot position/instruction in the input, the output should indicate the
 
 ### Sample Input and Output
 
-The brief we received didn't include a sample, so this is the classic sample from the Martian Robots kata.
+The sample is in [`examples/sample-input.txt`](examples/sample-input.txt), exactly as the brief gives it. The parser also accepts blank lines between robots.
 
 Sample input:
 
@@ -252,10 +252,8 @@ Sample input:
 5 3
 1 1 E
 RFRFRFRF
-
 3 2 N
 FRRFLLFFRRFLL
-
 0 3 W
 LLFFFLFLFL
 ```

@@ -36,16 +36,14 @@ All of these are built (see Architecture below).
 
 ### Sample input and output
 
-The provided brief has no sample. This is the classic one; the README should say it was used for that reason.
+This is the brief's sample, exactly as given: no blank lines between robots. `examples/sample-input.txt` and the end-to-end tests use it verbatim; the parser also accepts blank lines between robots.
 
 ```text
 5 3
 1 1 E
 RFRFRFRF
-
 3 2 N
 FRRFLLFFRRFLL
-
 0 3 W
 LLFFFLFLFL
 ```
