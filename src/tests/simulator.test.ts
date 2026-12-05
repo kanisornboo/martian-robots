@@ -5,9 +5,18 @@ import { stepFor } from "../domain/orientation";
 import { runMission, runRobot } from "../simulator";
 import { plan, robotAt } from "./helpers";
 
+/**
+ * Creates a new grid with no scents, sized like the sample's ("5 3").
+ * @returns A grid whose upper-right corner is (5, 3).
+ */
 const grid5x3 = () => new Grid({ x: 5, y: 3 });
 
-/** A command the app doesn't have, used by the extensibility test below. */
+/**
+ * A command the app doesn't have, used by the extensibility test below:
+ * moves one grid point backwards, keeping the orientation.
+ * @param robot The robot's current state.
+ * @returns A new state one point behind the robot.
+ */
 const backward: Command = (robot) => {
   const step = stepFor(robot.orientation);
   return {

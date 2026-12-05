@@ -3,12 +3,20 @@ import { Grid } from "./domain/grid";
 import type { Mission, RobotPlan, RobotState } from "./domain/types";
 
 /**
- * Runs one robot to completion on the given grid.
+ * Runs one robot's instructions in order on the given grid.
  *
  * - A move that stays on the grid is applied.
  * - A move off the grid from a scented point is ignored, and the robot carries on.
  * - Otherwise the robot is lost: it leaves a scent at its last on-grid position,
  *   reports that position, and ignores any remaining instructions.
+ * @param plan The robot's starting state and its instructions.
+ * @param grid The grid to run on. Its scents are read, and a new one is
+ * added if the robot is lost.
+ * @param commands The instruction letters and their commands. Defaults to COMMANDS;
+ * the extensibility test passes its own.
+ * @returns The robot's final state, with `lost: true` if it fell off.
+ * @throws Error if an instruction has no command. The parser rejects unknown
+ * letters first, so this would be a bug.
  */
 export function runRobot(
   plan: RobotPlan,
@@ -41,7 +49,13 @@ export function runRobot(
   return robot;
 }
 
-/** Runs every robot in order. Scents from earlier robots affect later ones. */
+/**
+ * Runs every robot in order on one new grid. Each robot finishes before the
+ * next starts, and scents left by earlier robots affect later ones.
+ * @param mission The grid size and every robot's plan.
+ * @param commands The instruction letters and their commands. Defaults to COMMANDS.
+ * @returns Each robot's final state, in the same order as the plans.
+ */
 export function runMission(
   mission: Mission,
   commands: ReadonlyMap<string, Command> = COMMANDS

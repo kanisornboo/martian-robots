@@ -13,6 +13,12 @@ const READ_ERROR_REASONS: ReadonlyMap<string, string> = new Map([
   ["EACCES", "permission denied"]
 ]);
 
+/**
+ * Runs the program: reads the input from the file named in the first
+ * argument, or from piped stdin, and prints one line per robot to stdout.
+ * Bad input and unreadable files go to stderr with exit code 1; any other
+ * error is a bug, so it is rethrown with its stack trace.
+ */
 function main(): void {
   const path = process.argv[2];
 

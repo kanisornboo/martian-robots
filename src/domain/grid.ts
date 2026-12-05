@@ -7,6 +7,10 @@ import type { Position } from "./types";
 export class Grid {
   private readonly scents: Set<string> = new Set();
 
+  /**
+   * Creates a grid with no scents.
+   * @param upperRight The upper-right corner; the lower-left is always (0, 0).
+   */
   constructor(readonly upperRight: Position) {}
 
   /**
@@ -44,7 +48,12 @@ export class Grid {
   }
 }
 
-/** Turns a position into a string key so scents can be stored in a Set. */
+/**
+ * Turns a position into a string key so scents can be stored in a Set.
+ * A Set compares objects by identity, so the position itself can't be the key.
+ * @param position The grid point.
+ * @returns The key, e.g. "3,3".
+ */
 function scentKey(position: Position): string {
   return `${position.x},${position.y}`;
 }
