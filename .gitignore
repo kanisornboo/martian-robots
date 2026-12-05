@@ -1,3 +1,7 @@
 node_modules/
 dist/
 coverage/
+
+# Local Claude Code files: personal settings and locally installed skills
+.claude/
+skills-lock.json
