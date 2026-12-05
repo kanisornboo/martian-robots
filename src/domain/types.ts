@@ -18,7 +18,7 @@ export interface RobotPlan {
 
 export interface Mission {
   readonly upperRight: Position;
-  readonly robotPlans: readonly RobotPlan[];
+  readonly robots: readonly RobotPlan[];
 }
 
 export interface Grid {
