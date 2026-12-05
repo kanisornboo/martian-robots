@@ -100,7 +100,7 @@ export const COMMANDS: ReadonlyMap<string, Command> = new Map<string, Command>([
 ]);
 ```
 
-The parser accepts any letter in that map, so no other file changes. There is a test that does exactly this. I deliberately stopped there rather than building a plugin system.
+The parser accepts any letter in that map, and the simulator applies the edge and scent rules to every command, so no other source file changes. The one other edit is the `registers exactly L, R and F` test in `commands.test.ts`, which pins the command list on purpose so a new command is a visible change. There is a test that adds a command this way. I deliberately stopped there rather than building a plugin system.
 
 ### Scents are stored per grid point, not per point and direction
 
@@ -144,7 +144,7 @@ I chose to fail loudly rather than guess, because silently skipping a bad robot 
 
 The tests are mostly table-driven and cover:
 
-- the sample input, through the parser and through the simulator
+- the sample input end to end through `run()` (`app.test.ts`), and through the parser and the simulator separately
 - full 360° turns in both directions, and `turnLeft`/`turnRight` undoing each other
 - falling off each of the four edges
 - a scent saving a later robot, and a robot carrying on after an ignored move
@@ -159,7 +159,7 @@ I built this with Claude Code as a pair programmer, directed by me throughout.
 
 - **Guidelines up front:** [`CLAUDE.md`](CLAUDE.md) sets out the standards and constraints Claude worked to: the scope limits, the module structure, the decisions to make and the tests that must exist. It is committed so you can see exactly what it was told.
 - **Small, reviewed steps:** each change went on its own branch and through its own pull request, which I reviewed before merging. The git history and PRs show the order the code was built in.
-- **Automatic checks:** a pre-commit hook runs Prettier and the type check, and a pre-push hook runs the tests, so nothing unverified reached GitHub.
+- **Automatic checks:** a pre-commit hook runs Prettier and the type check, and a pre-push hook runs the tests. GitHub Actions then runs the type check, format check and tests with coverage on Node 22 and 26 for every pull request and every push to `main`, so the checks don't depend on my machine and can't be skipped.
 - **Decisions are mine:** where the brief is open to interpretation (scent per grid point, what a lost robot reports, failing on bad input), I made the call and recorded the reasoning above.
 - **I own the code:** I've read every line and can explain, defend and extend any of it.
 
