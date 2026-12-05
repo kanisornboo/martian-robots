@@ -38,7 +38,9 @@ export function parseMission(
   for (let i = 0; i < robotLines.length; i += 2) {
     const positionLine = robotLines[i]!;
     const instructionLine = robotLines[i + 1];
-    if (!instructionLine) {
+    // If the next line looks like another robot's position, the instruction
+    // line was left out. Say so, rather than "Unknown instruction '2'".
+    if (!instructionLine || looksLikePosition(instructionLine)) {
       throw new InputError(
         "Robot position has no instruction line after it",
         positionLine.number
@@ -51,6 +53,10 @@ export function parseMission(
   }
 
   return { upperRight, robots };
+}
+
+function looksLikePosition(line: Line): boolean {
+  return /^\d+\s+\d+\s+\S+$/.test(line.text);
 }
 
 function parseGrid(line: Line): Position {
