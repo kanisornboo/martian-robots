@@ -2,8 +2,7 @@
   "name": "martian-robots",
   "version": "1.0.0",
   "private": true,
-  "description": "",
-  "main": "index.js",
+  "description": "Martian Robots kata: simulates robots on a bounded grid of Mars, with lost-robot scents",
   "engines": {
     "node": ">=26"
   },
@@ -17,8 +16,7 @@
     "format:check": "prettier --check .",
     "prepare": "husky"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Kanisorn Janrungsri",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
