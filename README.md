@@ -75,6 +75,21 @@ examples/
 
 The flow is a straight pipeline: `parseMission` -> `runMission` -> `formatResults`. Only `cli.ts` touches the file system or the process.
 
+```mermaid
+flowchart LR
+    input[/"Input text<br/>file or stdin"/] --> cli["cli.ts<br/>reads the input"]
+    cli --> parse
+
+    subgraph app ["app.ts: run(input), no I/O"]
+        parse["parseMission<br/>parser.ts"] -->|Mission| sim["runMission<br/>simulator.ts"]
+        sim -->|"RobotState[]"| format["formatResults<br/>formatter.ts"]
+    end
+
+    sim -.->|"one per mission,<br/>shared by every robot"| grid[("Grid<br/>bounds + scents")]
+    format --> out[/"stdout<br/>1 1 E<br/>3 3 N LOST<br/>2 3 S"/]
+    parse -.->|"InputError,<br/>caught by cli.ts"| err[/"stderr<br/>Invalid input. Line N: ...<br/>exit code 1"/]
+```
+
 ## Design and Key Decisions
 
 ### Commands are pure; the simulator owns the rules
@@ -84,6 +99,23 @@ A command is `(robot: RobotState) => RobotState`. `F` simply proposes the next p
 1. the proposed position is on the grid: accept it;
 2. it is off the grid and the robot's current point has a scent: ignore the instruction and carry on;
 3. otherwise the robot is lost: leave a scent at its current point, report that position with `LOST`, and stop.
+
+This is the loop in `runRobot`, once per instruction:
+
+```mermaid
+flowchart TD
+    next(["Next instruction"]) --> lookup["Look up the letter in COMMANDS"]
+    lookup --> propose["The command proposes a new state<br/>(pure: it knows nothing about the grid)"]
+    propose --> onGrid{"Proposed position<br/>on the grid?"}
+    onGrid -->|yes| accept["Accept the move"]
+    onGrid -->|no| scented{"Scent at the robot's<br/>current position?"}
+    scented -->|yes| ignore["Ignore this instruction;<br/>the robot stays put"]
+    scented -->|no| lost(["Leave a scent here,<br/>report this position with LOST,<br/>ignore the remaining instructions"])
+    accept --> more{"More instructions?"}
+    ignore --> more
+    more -->|yes| next
+    more -->|no| done(["Report the final position"])
+```
 
 Keeping the edge and scent rules in one place means every command, including future ones, gets them for free.
 
