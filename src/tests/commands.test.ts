@@ -1,7 +1,7 @@
 import { COMMANDS, forward, left, right } from "./../commands";
 import { describe, expect, it } from "vitest";
 
-import { robotAt } from "./helpers.js";
+import { robotAt } from "./helpers";
 
 describe("commands", () => {
   it("L turns left without moving", () => {

@@ -6,7 +6,7 @@ describe("Grid", () => {
   const grid = () => new Grid({ x: 5, y: 3 });
 
   describe("bounds", () => {
-    it("should includes both corners (bounds are inclusive)", () => {
+    it("includes both corners (bounds are inclusive)", () => {
       expect(grid().contains({ x: 0, y: 0 })).toBe(true);
       expect(grid().contains({ x: 5, y: 3 })).toBe(true);
     });
