@@ -100,6 +100,14 @@ describe("parseMission: invalid input (fails loudly with the line number)", () =
   it("rejects a robot whose instruction line is missing between robots", () =>
     expectInputError("5 3\n1 1 E\n2 2 N\nF\n", 2, /no instruction line/i));
 
+  it.each([
+    ["instructions", "5 3\nFFRL\n"],
+    ["a position with an extra field", "5 3\n1 1 E F\n"]
+  ])(
+    "reports %s where a robot position should be as a bad position, even on the last line",
+    (_case, input) => expectInputError(input, 2, /expected robot position/i)
+  );
+
   it("rejects an unknown instruction", () =>
     expectInputError("5 3\n1 1 E\nFXF\n", 3, /unknown instruction 'X'/i));
 

@@ -38,6 +38,9 @@ export function parseMission(
   for (let i = 0; i < robotLines.length; i += 2) {
     const positionLine = robotLines[i]!;
     const instructionLine = robotLines[i + 1];
+    // Check the position first, so a line that isn't a position at all is
+    // reported as such, not as a position missing its instructions.
+    const start = parseStart(positionLine, upperRight);
     // If the next line looks like another robot's position, the instruction
     // line was left out. Say so, rather than "Unknown instruction '2'".
     if (!instructionLine || looksLikePosition(instructionLine)) {
@@ -47,7 +50,7 @@ export function parseMission(
       );
     }
     robots.push({
-      start: parseStart(positionLine, upperRight),
+      start,
       instructions: parseInstructions(instructionLine, validInstructions)
     });
   }
