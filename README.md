@@ -59,24 +59,148 @@ Expected output:
 2 3 S
 ```
 
-## Development
+## Running It
 
-Requires Node.js 26 or later.
+Requires Node.js 22.12 or later (`.nvmrc` pins 22; tested on Node 22, 24 and 26). TypeScript runs directly through `tsx`; there is no build step.
 
 ```sh
 npm install
+npm start -- examples/sample-input.txt   # read from a file
+npm start < examples/sample-input.txt    # or from stdin
+```
+
+Output goes to stdout. Invalid input prints a message with the line number to stderr and exits with code 1:
+
+```text
+$ printf '5 3\n1 1 E\nRFX\n' | npm start --silent
+Invalid input. Line 3: Unknown instruction 'X'
+```
+
+## Development
+
+```sh
 npm test               # run the test suite (Vitest)
-npm run test:coverage  # run tests with a coverage report (coverage/)
+npm run test:coverage  # coverage report in coverage/, fails below 90%
 npm run typecheck      # type-check with tsc
 npm run format         # format all files with Prettier
 npm run format:check   # check formatting without changing files
-npm start              # run the CLI (src/cli.ts)
 ```
+
+A Husky pre-commit hook (which needs Node 22.22.1 or later, for lint-staged) runs Prettier and the type check on staged files; a pre-push hook runs the tests.
 
 ## Project Structure
 
 ```text
 src/
-  domain/   core types and robot logic (e.g. orientation turning)
-  tests/    Vitest test files
+  cli.ts           entry point: reads a file or stdin, prints results or an error
+  app.ts           run(input): parse, simulate, format; no I/O, so it is testable end to end
+  parser.ts        input text to a Mission, with line-numbered InputErrors
+  errors.ts        InputError
+  commands.ts      L, R, F as pure functions, and the COMMANDS lookup (the extension point)
+  simulator.ts     runs each robot in turn, applying the edge and scent rules
+  formatter.ts     robot states to output lines
+  domain/
+    types.ts       Orientation, Position, RobotState, RobotPlan, Mission (all readonly)
+    orientation.ts turnLeft, turnRight, stepFor
+    grid.ts        Grid: bounds plus the scents shared between robots
+  tests/           Vitest tests, one file per module
+examples/
+  sample-input.txt the sample above
 ```
+
+The flow is a straight pipeline: `parseMission` -> `runMission` -> `formatResults`. Only `cli.ts` touches the file system or the process.
+
+## Design and Key Decisions
+
+### Commands are pure; the simulator owns the rules
+
+A command is `(robot: RobotState) => RobotState`. `F` simply proposes the next position and knows nothing about the grid. The simulator then decides:
+
+1. the proposed position is on the grid: accept it;
+2. it is off the grid and the robot's current point has a scent: ignore the instruction and carry on;
+3. otherwise the robot is lost: leave a scent at its current point, report that position with `LOST`, and stop.
+
+Keeping the edge and scent rules in one place means every command, including future ones, gets them for free.
+
+### Adding a command
+
+Adding a command is one entry in the `COMMANDS` map in `src/commands.ts`, for example a backwards move:
+
+```ts
+export const COMMANDS: ReadonlyMap<string, Command> = new Map<string, Command>([
+  ["L", left],
+  ["R", right],
+  ["F", forward],
+  ["B", backward] // new: a pure (robot) => robot function
+]);
+```
+
+The parser accepts any letter in that map, so no other file changes. There is a test that does exactly this. I deliberately stopped there rather than building a plugin system.
+
+### Scents are stored per grid point, not per point and direction
+
+The brief says the scent "is left at the last grid position" and blocks moving off "from a grid point from which a robot has been previously lost". Both describe a point, so a scent is keyed on `x,y` only.
+
+This matters only at the corners: a robot lost going south from `(0, 0)` also stops a later robot going west off `(0, 0)`. Keying by point plus direction would be an easy change in `Grid` if the business wanted it, but I followed the wording of the brief. A test labelled `DECISION` pins this behaviour.
+
+### Other behaviour
+
+- **After LOST:** remaining instructions are ignored, and the robot reports its last position on the grid.
+- **Ignored moves:** a blocked move is skipped and the robot carries on with the rest of its instructions.
+- **Collisions:** robots don't collide or block each other, because the brief doesn't mention it. Scents are the only state shared between robots.
+- **Immutability:** robot states are readonly and every command returns a new state. `Grid` is the one mutable object, and it lives for one mission.
+
+### Input handling
+
+The parser is relaxed about layout and strict about content.
+
+Accepted: blank lines anywhere (or none between robots), extra whitespace, Windows line endings, and a grid with no robots. Because blank lines are skipped, a robot can't have an empty instruction line: the next non-blank line is read as its instructions.
+
+Rejected with an `InputError` naming the line:
+
+- missing grid line, or a grid line that isn't two whole numbers
+- a coordinate that isn't a non-negative whole number, or is over 50
+- a robot position that isn't `x y orientation`, or an orientation other than `N`, `E`, `S`, `W` (case-sensitive)
+- a robot that starts outside the grid
+- a position with no instruction line after it
+- an unknown instruction letter
+- an instruction string of 100 characters or more
+
+I chose to fail loudly rather than guess, because silently skipping a bad robot would also change which scents later robots see.
+
+## Assumptions and Trade-offs
+
+- Bounds are inclusive: `5 3` means x runs 0 to 5 and y runs 0 to 3. A `0 0` grid is a single point.
+- Coordinate and length limits come from the brief and live as constants in `parser.ts`.
+- Input is read in full before anything runs. With at most 50 x 50 grid points and short instruction strings, streaming wasn't worth the complexity.
+- The whole input is rejected on the first error rather than collecting every error. That keeps the parser simple; collecting errors is listed below.
+
+## Testing
+
+The tests are mostly table-driven and cover:
+
+- the sample input, through the parser and through the simulator
+- full 360° turns in both directions, and `turnLeft`/`turnRight` undoing each other
+- falling off each of the four edges
+- a scent saving a later robot, and a robot carrying on after an ignored move
+- instructions after LOST being ignored
+- the corner scent decision
+- adding a new command without changing the simulator or the parser
+- every parser error, including correct line numbers after blank lines
+
+## How I Used AI
+
+I built this with Claude Code as a pair programmer, directed by me throughout.
+
+- **Guidelines up front:** [`CLAUDE.md`](CLAUDE.md) sets out the standards and constraints Claude worked to: the scope limits, the module structure, the decisions to make and the tests that must exist. It is committed so you can see exactly what it was told.
+- **Small, reviewed steps:** each change went on its own branch and through its own pull request, which I reviewed before merging. The git history and PRs show the order the code was built in.
+- **Automatic checks:** a pre-commit hook runs Prettier and the type check, and a pre-push hook runs the tests, so nothing unverified reached GitHub.
+- **Decisions are mine:** where the brief is open to interpretation (scent per grid point, what a lost robot reports, failing on bad input), I made the call and recorded the reasoning above.
+- **I own the code:** I've read every line and can explain, defend and extend any of it.
+
+## With More Time
+
+- Report all input errors in one pass instead of stopping at the first.
+- An option to keep going past a bad robot, if the business preferred partial output.
+- Make the scent policy (point or point plus direction) a choice, once someone decides which one Mars actually uses.
+- A small set of example input files covering the error cases, for manual checks of the CLI.

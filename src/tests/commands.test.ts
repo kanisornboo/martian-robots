@@ -1,4 +1,4 @@
-import { COMMANDS, forward, left, right } from "./../commands";
+import { COMMANDS, forward, left, right } from "../commands";
 import { describe, expect, it } from "vitest";
 
 import { robotAt } from "./helpers";
