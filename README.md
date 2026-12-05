@@ -47,11 +47,14 @@ Invalid input. Line 3: Unknown instruction 'X'
 npm test               # run the test suite (Vitest)
 npm run test:coverage  # coverage report in coverage/, fails below 90%
 npm run typecheck      # type-check with tsc
+npm run lint           # lint with oxlint
 npm run format         # format all files with Prettier
 npm run format:check   # check formatting without changing files
 ```
 
-A Husky pre-commit hook (which needs Node 22.22.1 or later, for lint-staged) runs Prettier and the type check on staged files; a pre-push hook runs the tests. GitHub Actions (`.github/workflows/ci.yml`) runs the type check, format check and tests with coverage on Node 22 and 26 for every pull request and every push to `main`, so the checks can't be skipped.
+A Husky pre-commit hook (which needs Node 22.22.1 or later, for lint-staged) runs Prettier, the type check and the linter; a pre-push hook runs the tests. GitHub Actions (`.github/workflows/ci.yml`) runs the type check, lint, format check and tests with coverage on Node 22 and 26 for every pull request and every push to `main`, so the checks can't be skipped.
+
+The linter is [oxlint](https://oxc.rs/docs/guide/usage/linter), with its `correctness` and `suspicious` rule categories as errors (`.oxlintrc.json`). I'd normally use ESLint with `typescript-eslint`, but `typescript-eslint` doesn't support TypeScript 7 yet. oxlint has its own parser, so it works with any TypeScript version and covers most of the same rules.
 
 ## Project Structure
 
@@ -191,7 +194,7 @@ I built this with Claude Code as a pair programmer, directed by me throughout.
 
 - **Guidelines up front:** [`CLAUDE.md`](CLAUDE.md) sets out the standards and constraints Claude worked to: the scope limits, the module structure, the decisions to make and the tests that must exist. It is committed so you can see exactly what it was told.
 - **Small, reviewed steps:** each change went on its own branch and through its own pull request, which I reviewed before merging. The git history and PRs show the order the code was built in.
-- **Automatic checks:** a pre-commit hook runs Prettier and the type check, and a pre-push hook runs the tests. GitHub Actions then runs the type check, format check and tests with coverage on Node 22 and 26 for every pull request and every push to `main`, so the checks don't depend on my machine and can't be skipped.
+- **Automatic checks:** a pre-commit hook runs Prettier, the type check and the linter, and a pre-push hook runs the tests. GitHub Actions then runs the type check, lint, format check and tests with coverage on Node 22 and 26 for every pull request and every push to `main`, so the checks don't depend on my machine and can't be skipped.
 - **Decisions are mine:** where the brief is open to interpretation (scent per grid point, what a lost robot reports, failing on bad input), I made the call and recorded the reasoning above.
 - **I own the code:** I've read every line and can explain, defend and extend any of it.
 

@@ -38,6 +38,6 @@ describe("commands", () => {
   });
 
   it("registers exactly L, R and F", () => {
-    expect([...COMMANDS.keys()].sort()).toEqual(["F", "L", "R"]);
+    expect([...COMMANDS.keys()].toSorted()).toEqual(["F", "L", "R"]);
   });
 });
