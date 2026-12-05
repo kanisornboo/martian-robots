@@ -114,6 +114,7 @@ Vitest's `toEqual` treats `-0` and `0` as different. When building expected posi
 - Prettier with `trailingComma: "none"`; `package-lock.json` is ignored.
 - Husky pre-commit runs lint-staged (`lint-staged.config.js`): Prettier on staged files, and `tsc --noEmit` over the whole project when any `.ts` file is staged. `tsc` reads files from disk, so a type error in an unstaged file still blocks the commit.
 - Husky pre-push runs `npm test`.
+- GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, format:check and test:coverage on Node 22 and 26 for PRs and pushes to `main`.
 
 ## Git workflow
 

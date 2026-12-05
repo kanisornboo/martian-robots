@@ -86,7 +86,7 @@ npm run format         # format all files with Prettier
 npm run format:check   # check formatting without changing files
 ```
 
-A Husky pre-commit hook (which needs Node 22.22.1 or later, for lint-staged) runs Prettier and the type check on staged files; a pre-push hook runs the tests.
+A Husky pre-commit hook (which needs Node 22.22.1 or later, for lint-staged) runs Prettier and the type check on staged files; a pre-push hook runs the tests. GitHub Actions (`.github/workflows/ci.yml`) runs the type check, format check and tests with coverage on Node 22 and 26 for every pull request and every push to `main`, so the checks can't be skipped.
 
 ## Project Structure
 
