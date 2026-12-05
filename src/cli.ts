@@ -2,13 +2,19 @@ import { InputError } from "./errors";
 import { readFileSync } from "node:fs";
 import { run } from "./app";
 
-/**
- * Usage:
- *   npm start -- path/to/input.txt
- *   npm start < path/to/input.txt
- */
+const USAGE = `Usage:
+  npm start -- path/to/input.txt
+  npm start < path/to/input.txt`;
+
 function main(): void {
   const path = process.argv[2];
+
+  // With no file and nothing piped in, reading stdin would wait for typing
+  // that never comes, so show how to run it instead.
+  if (path === undefined && process.stdin.isTTY) {
+    fail(USAGE);
+    return;
+  }
 
   try {
     const input = readFileSync(path ?? 0, "utf8"); // 0 = stdin
