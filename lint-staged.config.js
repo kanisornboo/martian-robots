@@ -5,5 +5,8 @@ export default {
   // Type-check the whole project when any TypeScript file is staged.
   // A function is used so lint-staged doesn't pass file names to tsc,
   // which would make tsc ignore tsconfig.json.
-  "*.ts": () => "tsc --noEmit"
+  "*.ts": () => "tsc --noEmit",
+  // Lint the whole project when any TypeScript or JavaScript file is staged.
+  // oxlint takes well under a second here, so there's no need to pass file names.
+  "*.{ts,js}": () => "oxlint --deny-warnings"
 };

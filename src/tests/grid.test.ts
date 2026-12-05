@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { Grid } from "../domain/grid";
 
-describe("Grid", () => {
-  const grid = () => new Grid({ x: 5, y: 3 });
+const grid = () => new Grid({ x: 5, y: 3 });
 
+describe("Grid", () => {
   describe("bounds", () => {
     it("includes both corners (bounds are inclusive)", () => {
       expect(grid().contains({ x: 0, y: 0 })).toBe(true);

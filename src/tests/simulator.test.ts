@@ -7,6 +7,15 @@ import { plan, robotAt } from "./helpers";
 
 const grid5x3 = () => new Grid({ x: 5, y: 3 });
 
+/** A command the app doesn't have, used by the extensibility test below. */
+const backward: Command = (robot) => {
+  const step = stepFor(robot.orientation);
+  return {
+    ...robot,
+    position: { x: robot.position.x - step.x, y: robot.position.y - step.y }
+  };
+};
+
 describe("runRobot: moving on the grid", () => {
   it("an empty instruction string leaves the robot where it started", () => {
     expect(runRobot(plan(1, 1, "E", ""), grid5x3())).toEqual(
@@ -129,13 +138,6 @@ describe("runMission", () => {
 
 describe("extensibility", () => {
   it("a new command works without touching the simulator, and gets the edge rules for free", () => {
-    const backward: Command = (robot) => {
-      const step = stepFor(robot.orientation);
-      return {
-        ...robot,
-        position: { x: robot.position.x - step.x, y: robot.position.y - step.y }
-      };
-    };
     const extended = new Map([...COMMANDS, ["B", backward]]);
 
     expect(runRobot(plan(2, 2, "N", "B"), grid5x3(), extended)).toEqual(
