@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { Grid } from "../domain/grid";
 
+/**
+ * Creates a new grid with no scents, sized like the sample's ("5 3").
+ * @returns A grid whose upper-right corner is (5, 3).
+ */
 const grid = () => new Grid({ x: 5, y: 3 });
 
 describe("Grid", () => {

@@ -14,6 +14,12 @@ FRRFLLFFRRFLL
 LLFFFLFLFL
 `;
 
+/**
+ * Asserts that parsing the input fails with an InputError on the given line.
+ * @param input The input text to parse.
+ * @param line The 1-based line number the error should name.
+ * @param message A pattern the error message should match.
+ */
 function expectInputError(input: string, line: number, message: RegExp): void {
   let caught: unknown;
   try {

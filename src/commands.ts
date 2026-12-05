@@ -2,6 +2,11 @@ import { stepFor, turnLeft, turnRight } from "./domain/orientation";
 
 import type { RobotState } from "./domain/types";
 
+/**
+ * A robot instruction: takes the robot's current state and returns the state
+ * it proposes next, leaving the input unchanged. Commands know nothing about
+ * the grid; the simulator decides whether a proposed position is allowed.
+ */
 export type Command = (robot: RobotState) => RobotState;
 
 /**
@@ -47,10 +52,9 @@ export const forward: Command = (robot) => {
 };
 
 /**
- * A map of command strings to their corresponding command functions.
- * "L" maps to the left command.
- * "R" maps to the right command.
- * "F" maps to the forward command.
+ * Every instruction letter and its command. This is the extension point:
+ * adding a command is one entry here, and both the parser (which letters are
+ * valid) and the simulator (what each letter does) pick it up.
  */
 export const COMMANDS: ReadonlyMap<string, Command> = new Map<string, Command>([
   ["L", left],
