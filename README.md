@@ -77,6 +77,7 @@ Because the edge and scent rules live in one place, any future command gets them
 
 ## Assumptions and trade-offs
 
+- I worked from the problem statement as given; on a real project I'd clarify the ambiguities before writing code.
 - A lost robot reports its last position on the grid and ignores the rest of its instructions.
 - Robots don't collide or block each other; the brief doesn't mention it. Scents are the only state shared between robots, held in the one mutable object, `Grid`, which lives for one mission.
 - Bounds are inclusive: `5 3` means x runs 0 to 5. A `0 0` grid is a single point.
