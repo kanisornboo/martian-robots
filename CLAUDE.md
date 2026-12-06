@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Solution to the Martian Robots kata in TypeScript. README.md holds the full problem statement: the grid, the L/R/F commands, lost robots, scent, and the input and output format.
+Solution to the Martian Robots kata in TypeScript. The problem: robots on a bounded grid follow L/R/F commands; a robot that moves off the edge is lost and leaves a scent at its last position, and later robots ignore a move off the edge from a scented point. README.md covers running it and the key decisions.
 
 ### Guidelines
 
