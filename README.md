@@ -1,10 +1,10 @@
 # Martian Robots
 
-A TypeScript solution to the Martian Robots tech test: robots move around a bounded grid of Mars, get lost off the edges, and leave a "scent" that saves later robots from the same fate.
+A TypeScript solution to the Martian Robots problem: robots move around a bounded grid of Mars, get lost off the edges, and leave a "scent" that saves later robots from the same fate.
 
 ## Running it
 
-Needs Node.js 22.12 or later (`.nvmrc` pins 22). TypeScript runs directly through `tsx`, so there is no build step.
+Needs Node.js 22.12 or later (`.nvmrc` pins 22; also tested on 24 and 26). TypeScript runs directly through `tsx`, so there is no build step.
 
 ```sh
 npm install
